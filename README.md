@@ -208,8 +208,9 @@ npm run mp:build  # Merchant Portal: Presentation/Components/entry.ts
 ```
 
 The widget ships the PBKDF2 and SHA workers only. Each entry point registers the Argon2id worker
-(`altcha/workers/argon2id`), and the build emits it as a separate chunk. The Merchant Portal build needs webpack worker
-parsing enabled (`module.parser.javascript.worker`), which `spryker/zed-ui` sets in its webpack configuration.
+(`altcha/workers/argon2id`), and the build emits it as a separate chunk. The Merchant Portal entry point starts it from
+the local module `Presentation/Components/workers/argon2id.ts`: the Angular esbuild builder resolves a worker URL
+relative to the file that names it and does not look the path up as a package.
 
 ## Deployment requirements
 
