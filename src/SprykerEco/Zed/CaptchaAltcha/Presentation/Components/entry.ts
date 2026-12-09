@@ -26,7 +26,7 @@ const LOG_MESSAGE_FOCUS_VERIFICATION_FAILED = 'The ALTCHA widget could not verif
 
 const LOG_MESSAGE_SUBMIT_VERIFICATION_FAILED = 'The ALTCHA widget could not verify the challenge or submit the form.';
 
-$altcha.algorithms.set('ARGON2ID', () => new Worker(new URL('altcha/workers/argon2id', import.meta.url)));
+$altcha.algorithms.set('ARGON2ID', () => new Worker(new URL('./workers/argon2id', import.meta.url)));
 
 document.addEventListener(
     'focusin',
